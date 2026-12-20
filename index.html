@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I Love You Nisu</title>
+<style>
+:root{--bg:#000;--card:#0d0709;--rose:#ff4d8d;--rose2:#c2185b;--soft:#ffd1e3;--text:#f3d9e4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.glow{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,77,141,.18),transparent 60%),radial-gradient(circle at 80% 90%,rgba(194,24,91,.18),transparent 50%);animation:pulseBg 6s ease-in-out infinite;z-index:0}
+@keyframes pulseBg{50%{opacity:.55}}
+.page{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;z-index:2;transition:opacity .9s,transform .9s,visibility .9s}
+.page.hide{opacity:0;visibility:hidden;transform:scale(.92);pointer-events:none}
+#p2.hide{transform:translateY(30px) scale(.96)}
+.card{position:relative;width:min(100%,420px);max-height:calc(100% - 20px);overflow:auto;background:linear-gradient(160deg,#150a10,#070305);border:1px solid rgba(255,77,141,.35);border-radius:36px;padding:34px 26px;text-align:center;box-shadow:0 0 50px rgba(255,77,141,.22),inset 0 0 40px rgba(255,77,141,.06);animation:float 5s ease-in-out infinite}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:250% 100%;animation:shine 5s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:200% 0}to{background-position:-100% 0}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.sub{font-size:.8rem;letter-spacing:.35em;color:var(--rose);margin-bottom:14px}
+h1{font-size:2.6rem;font-style:italic;line-height:1.15;color:#fff;text-shadow:0 0 22px rgba(255,77,141,.7)}
+h1 span{color:var(--rose)}
+.name{margin-top:10px;font-size:1.7rem;font-weight:bold;color:var(--soft)}
+.beat{display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+.open{margin:26px 0 8px;border:0;cursor:pointer;color:#fff;font:600 1.1rem Georgia,serif;letter-spacing:.2em;padding:17px 56px;border-radius:60px;background:linear-gradient(135deg,var(--rose),var(--rose2));box-shadow:0 0 0 0 rgba(255,77,141,.7);animation:ring 2s infinite;transition:transform .2s}
+.open:active{transform:scale(.94)}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(255,77,141,0)}100%{box-shadow:0 0 0 0 rgba(255,77,141,0)}}
+#p1 .card{display:flex;flex-direction:column;align-items:center;overflow:hidden;height:min(calc(100% - 20px),640px)}
+#p1 .open{margin:auto auto 6px;flex:none;position:relative;z-index:2}
+.stage{position:absolute;inset:0;pointer-events:none}
+.mini{position:absolute;font-size:2rem;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,77,141,.7))}
+@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+.big{position:absolute;left:50%;top:50%;width:130px;height:120px;transform:translate(-50%,-50%);animation:beatC 1.6s infinite}
+@keyframes beatC{0%,100%{transform:translate(-50%,-50%) scale(1)}15%{transform:translate(-50%,-50%) scale(1.3)}30%{transform:translate(-50%,-50%) scale(1)}45%{transform:translate(-50%,-50%) scale(1.2)}}
+.big svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(255,77,141,.85))}
+.big b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:14px;font-style:italic;color:#fff;font-size:1.05rem;line-height:1.1}
+/* page 2 */
+.letter h2{font-size:1.9rem;font-style:italic;color:var(--rose);text-shadow:0 0 18px rgba(255,77,141,.6);margin-bottom:22px}
+.letter{text-align:left}
+.letter h2{text-align:center}
+.letter p{font-size:1.05rem;line-height:1.85;margin-bottom:16px;color:var(--text);opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
+.letter p.show{opacity:1;transform:none}
+.letter .sig{font-size:1.6rem;font-style:italic;color:var(--rose);text-align:right;text-shadow:0 0 14px rgba(255,77,141,.6)}
+#p2 .card{animation:float 6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<canvas id="fx"></canvas>
+<audio id="bgm" loop preload="auto" playsinline autoplay></audio>
+
+<section class="page" id="p1">
+  <div class="card">
+    <div class="sub">A LITTLE SOMETHING FOR YOU</div>
+    <h1>I Love <span>You</span></h1>
+    <div class="name">Tanaya<span class="beat"></span></div>
+    <div class="stage" id="stage">
+      <div class="big"><svg viewBox="0 0 100 90"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab0"/><stop offset="1" stop-color="#c2185b"/></linearGradient></defs><path d="M50 88 C10 56 0 36 0 24 C0 10 11 0 25 0 C36 0 45 6 50 15 C55 6 64 0 75 0 C89 0 100 10 100 24 C100 36 90 56 50 88Z" fill="url(#g)"/></svg><b>Love<br>You</b></div>
+    </div>
+    <button class="open" id="openBtn">OPEN</button>
+  </div>
+</section>
+
+<section class="page hide" id="p2">
+  <div class="card letter">
+    <h2 style="font-size: 25px;">I Love You Tanaya <span class="beat">❤️</span></h2>
+    <p style="display: block;">প্রিয় তনয়া,</p>
+    <p>জানো, তোমাকে কতটা ভালো লাগে তা হয়তো কথায় বোঝাতে পারব না। তোমার সঙ্গে কথা বলা, তোমার হাসি, তোমার ছোট ছোট অভিমান—সবকিছুই আমার কাছে ভীষণ প্রিয়।
+        আমি জানি না ভবিষ্যতে কী আছে, তবে চাই প্রতিটা সুন্দর মুহূর্তে তুমি আমার পাশে থাকো। কখনো তোমার মন খারাপের কারণ নয়, বরং হাসির কারণ হতে চাই।<br><p style="text-align: right;">ভালোবাসি তোমাকে, তনয়া।</p></p>
+    <p class="sig">Forever yours <span class="beat">❤️</span></p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var bgm=document.getElementById('bgm'); bgm.volume=.7;
+  // TEST BGM: if BGM.MP3 is missing/unplayable, fall back to this online track
+  var SOURCES=['BGM.MP3','BGM.mp3','bgm.mp3',
+    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'];
+  var si=-1;
+  function nextSource(play){
+    si++; if(si>=SOURCES.length){console.warn('No BGM source could be loaded');return}
+    console.log('BGM trying:',SOURCES[si]);
+    bgm.src=SOURCES[si]; bgm.load(); if(play)start();
+  }
+  bgm.addEventListener('error',function(){nextSource(true)});
+  nextSource(false);
+  // BGM: try immediately; browsers may block sound until first touch, so retry on first interaction
+  var started=false;
+  function start(){ if(started) return; var p=bgm.play(); if(p&&p.then){p.then(function(){started=true;clean()}).catch(function(err){if(err&&err.name==='NotSupportedError')nextSource(true)})} else {started=true;clean()} }
+  var evs=['pointerdown','touchstart','click','keydown','scroll','mousemove'];
+  function clean(){evs.forEach(function(e){window.removeEventListener(e,start,true)})}
+  evs.forEach(function(e){window.addEventListener(e,start,true,{passive:true})});
+  start(); window.addEventListener('load',start); document.addEventListener('visibilitychange',function(){if(!document.hidden&&started&&bgm.paused)bgm.play().catch(function(){})});
+
+  // mini hearts on page 1
+  var stage=document.getElementById('stage'),pos=[[10,36],[81,36],[10,62],[81,62],[45.5,72]];
+  pos.forEach(function(p,i){var s=document.createElement('span');s.className='mini';s.textContent='💗';s.style.left=p[0]+'%';s.style.top=p[1]+'%';s.style.animationDelay=(i*.4)+'s';stage.appendChild(s)});
+
+  // canvas particles
+  var c=document.getElementById('fx'),x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),parts=[],mode=1;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  var icons1=['💗','💖','✨','💕'],icons2=['🌹','💗','✨','🎈','💖','🌸'];
+  function spawn(){
+    var set=mode==1?icons1:icons2;
+    parts.push({e:set[Math.random()*set.length|0],x:Math.random()*W,y:H+30,s:14+Math.random()*(mode==1?14:20),v:.5+Math.random()*1.3,sw:Math.random()*2,ph:Math.random()*6,a:0,max:.5+Math.random()*.5});
+    if(mode==2&&Math.random()<.5){parts.push({e:['🌹','🌸'][Math.random()*2|0],x:Math.random()*W,y:-30,s:16+Math.random()*14,v:-(.8+Math.random()*1.2),sw:Math.random()*2,ph:Math.random()*6,a:0,max:.9})}
+  }
+  var last=0;
+  function loop(t){
+    x.clearRect(0,0,W,H);
+    if(t-last>(mode==1?280:170)){spawn();last=t}
+    for(var i=parts.length-1;i>=0;i--){
+      var p=parts[i];p.y-=p.v;p.x+=Math.sin(t/700+p.ph)*p.sw*.4;p.a=Math.min(p.max,p.a+.02);
+      if(p.y<-40||p.y>H+40){parts.splice(i,1);continue}
+      x.globalAlpha=p.a;x.font=p.s+'px serif';x.fillText(p.e,p.x,p.y);
+    }
+    x.globalAlpha=1;requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // open -> page 2 (music keeps playing: same document, same audio element)
+  document.getElementById('openBtn').addEventListener('click',function(){
+    start();
+    // burst of hearts
+    for(var i=0;i<40;i++)parts.push({e:'💖',x:W/2,y:H/2,s:18+Math.random()*16,v:(Math.random()-.5)*8,sw:(Math.random()-.5)*14,ph:0,a:1,max:1});
+    mode=2;
+    document.getElementById('p1').classList.add('hide');
+    setTimeout(function(){
+      document.getElementById('p2').classList.remove('hide');
+      var ps=document.querySelectorAll('.letter p');
+      ps.forEach(function(p,i){setTimeout(function(){p.classList.add('show')},700+i*1100)});
+    },500);
+  });
+})();
+</script>
+</body>
+</html>
